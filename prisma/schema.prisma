@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Shop {
+  id              String   @id @default(cuid())
+  shopDomain      String   @unique
+  accessToken     String?
+  scope           String?
+  isInstalled     Boolean  @default(false)
+  healthScore     Int      @default(0)
+  targetScore     Int      @default(85)
+  billingPlan     String   @default("free")
+  subscriptionId  String?
+  billingStatus   String   @default("none")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  productIssues       ProductIssue[]
+  recommendedActions  RecommendedAction[]
+  aiInteractions      AIInteraction[]
+  behaviorEvents      MerchantBehaviorEvent[]
+}
+
+model ProductIssue {
+  id          String   @id @default(cuid())
+  shopId      String
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  shopifyId   String
+  productTitle String
+  issueType   IssueType
+  severity    Int      @default(1)
+  details     String?
+  resolved    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([shopId, resolved])
+  @@index([shopifyId])
+}
+
+model RecommendedAction {
+  id              String       @id @default(cuid())
+  shopId          String
+  shop            Shop         @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  title           String
+  whyItMatters    String
+  estimatedImpact String
+  timeToComplete  String
+  priorityScore   Float
+  actionType      String
+  productId       String?
+  status          ActionStatus @default(PENDING)
+  metadata        Json?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([shopId, status])
+}
+
+model AIInteraction {
+  id        String   @id @default(cuid())
+  shopId    String
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  role      String
+  message   String
+  intent    String?
+  response  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([shopId, createdAt])
+}
+
+model MerchantBehaviorEvent {
+  id        String   @id @default(cuid())
+  shopId    String
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  eventType BehaviorEventType
+  payload   Json?
+  createdAt DateTime @default(now())
+
+  @@index([shopId, eventType])
+}
+
+enum IssueType {
+  MISSING_IMAGE
+  MISSING_SEO_TITLE
+  MISSING_SEO_DESCRIPTION
+  LOW_INVENTORY
+  DRAFT_PRODUCT
+  WEAK_TITLE
+  MISSING_TAGS
+}
+
+enum ActionStatus {
+  PENDING
+  COMPLETED
+  IGNORED
+}
+
+enum BehaviorEventType {
+  ACTION_VIEWED
+  ACTION_COMPLETED
+  ACTION_IGNORED
+  CHAT_ASKED
+  PRODUCT_UPDATED
+}

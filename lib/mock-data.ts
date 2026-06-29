@@ -1,0 +1,90 @@
+import type { ShopifyProduct } from "@/types";
+
+export const MOCK_PRODUCTS: ShopifyProduct[] = [
+  {
+    id: "gid://shopify/Product/1001",
+    title: "Organic Cotton Tee",
+    handle: "organic-cotton-tee",
+    status: "ACTIVE",
+    descriptionHtml: "<p>Soft organic cotton t-shirt.</p>",
+    tags: ["cotton", "basics"],
+    seo: { title: null, description: null },
+    featuredImage: null,
+    totalInventory: 45,
+    variants: [{ id: "v1", inventoryQuantity: 45, price: "29.00" }],
+  },
+  {
+    id: "gid://shopify/Product/1002",
+    title: "Blue",
+    handle: "blue",
+    status: "ACTIVE",
+    descriptionHtml: "<p>A blue item.</p>",
+    tags: [],
+    seo: { title: "Blue", description: null },
+    featuredImage: { url: "https://cdn.shopify.com/s/files/1/0000/0001/products/blue.jpg" },
+    totalInventory: 3,
+    variants: [{ id: "v2", inventoryQuantity: 3, price: "19.00" }],
+  },
+  {
+    id: "gid://shopify/Product/1003",
+    title: "Summer Linen Dress",
+    handle: "summer-linen-dress",
+    status: "DRAFT",
+    descriptionHtml: "",
+    tags: ["dress"],
+    seo: { title: null, description: null },
+    featuredImage: { url: "https://cdn.shopify.com/s/files/1/0000/0001/products/dress.jpg" },
+    totalInventory: 20,
+    variants: [{ id: "v3", inventoryQuantity: 20, price: "89.00" }],
+  },
+  {
+    id: "gid://shopify/Product/1004",
+    title: "Handcrafted Ceramic Mug",
+    handle: "ceramic-mug",
+    status: "ACTIVE",
+    descriptionHtml: "<p>Beautiful mug.</p>",
+    tags: [],
+    seo: {
+      title: "Handcrafted Ceramic Mug",
+      description: "Premium ceramic mug for daily use.",
+    },
+    featuredImage: { url: "https://cdn.shopify.com/s/files/1/0000/0001/products/mug.jpg" },
+    totalInventory: 2,
+    variants: [{ id: "v4", inventoryQuantity: 2, price: "24.00" }],
+  },
+  {
+    id: "gid://shopify/Product/1005",
+    title: "Wireless Earbuds Pro Max Edition",
+    handle: "wireless-earbuds",
+    status: "ACTIVE",
+    descriptionHtml: "<p>Great sound.</p>",
+    tags: ["electronics"],
+    seo: { title: null, description: "Buy earbuds" },
+    featuredImage: { url: "https://cdn.shopify.com/s/files/1/0000/0001/products/earbuds.jpg" },
+    totalInventory: 15,
+    variants: [{ id: "v5", inventoryQuantity: 15, price: "79.00" }],
+  },
+  {
+    id: "gid://shopify/Product/1006",
+    title: "Vintage Denim Jacket",
+    handle: "vintage-denim-jacket",
+    status: "ACTIVE",
+    descriptionHtml: "<p>Classic denim jacket with authentic wash.</p>",
+    tags: ["denim", "outerwear", "vintage"],
+    seo: {
+      title: "Vintage Denim Jacket | Classic Style",
+      description: "Shop our vintage wash denim jacket. Limited stock.",
+    },
+    featuredImage: { url: "https://cdn.shopify.com/s/files/1/0000/0001/products/jacket.jpg" },
+    totalInventory: 12,
+    variants: [{ id: "v6", inventoryQuantity: 12, price: "120.00" }],
+  },
+];
+
+export const MOCK_ORDERS = {
+  todayOrders: 14,
+  todayRevenue: 1240,
+  pendingOrders: 3,
+};
+
+export const MOCK_SHOP_DOMAIN = "demo-store.myshopify.com";
